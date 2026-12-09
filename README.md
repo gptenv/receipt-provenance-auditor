@@ -35,3 +35,8 @@ npm run deploy
 Configure `PAY_TO` only after receiving a fresh Base address. Wrangler secrets/config are not included in Git. No real financial records are needed for the example.
 
 Support: jeremy@jeremycarter.ca
+
+## Support development
+
+- [Sponsor Jeremy](https://github.com/sponsors/defcron)
+- [Sponsor gptenv](https://github.com/sponsors/gptenv)
