@@ -37,9 +37,10 @@ app.get('/example', c => c.json({ request: example, result: analyzeRevenueProven
 app.get('/llms.txt', c => c.text(`# ${name}\n\nDeterministic categorization of transaction rows. Heuristic only; cannot prove earned income or tax treatment.\n\n- Example: ${new URL('/example', c.req.url).href}\n- OpenAPI: ${new URL('/openapi.json', c.req.url).href}\n- POST ${new URL(path, c.req.url).href}; planned cost ${price} USDC on Base via x402.\n- Paid route is disabled until a valid recipient is configured.\n- Input rows are processed in memory and not retained.\nSupport: jeremy@jeremycarter.ca\n`));
 app.get('/openapi.json', c => c.json({ openapi: '3.1.0', info: { title: name, version: '1.0.0', description: 'Heuristic revenue provenance categorization. Not proof of income.' }, paths: { [path]: { post: { operationId, summary: 'Classify supplied ledger transactions', 'x-payment-info': { protocols: [{ x402: {} }], price: { mode: 'fixed', currency: 'USD', amount: price } }, requestBody: { required: true, content: { 'application/json': { schema, example } } }, responses: { 200: { description: 'Classified rows and totals' }, 400: { description: 'Invalid request' }, 402: { description: `Requires ${price} USDC on Base when enabled` }, 503: { description: 'Payment configuration unavailable' } } } } } }));
 app.get('/.well-known/x402', async c => {
-  const resource = { url: new URL(path, c.req.url).href, method: 'POST', description: 'Classify ledger rows by revenue provenance; heuristic only.', network, price_usdc: price, example_url: new URL('/example', c.req.url).href, probe_body: example };
   const recipient = c.env.PAY_TO;
-  if (/^0x[a-f0-9]{40}$/i.test(recipient ?? '')) resource.accepts = [{ scheme: 'exact', network, payTo: recipient, ...(await new ExactEvmScheme().parsePrice(`$${price}`, network)) }];
+  if (!/^0x[a-f0-9]{40}$/i.test(recipient ?? '')) return c.json({ x402Version: 2, name, resources: [] }, 200, { 'Cache-Control': 'no-store' });
+  const resource = { url: new URL(path, c.req.url).href, method: 'POST', description: 'Classify ledger rows by revenue provenance; heuristic only.', network, price_usdc: price, example_url: new URL('/example', c.req.url).href, probe_body: example };
+  resource.accepts = [{ scheme: 'exact', network, payTo: recipient, ...(await new ExactEvmScheme().parsePrice(`$${price}`, network)) }];
   return c.json({ x402Version: 2, name, resources: [resource] });
 });
 app.get('/.well-known/agent.json', c => {
