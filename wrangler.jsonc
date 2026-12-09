@@ -1,0 +1,7 @@
+{
+  "name": "receipt-provenance-auditor",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true, "logs": { "enabled": true } }
+}
