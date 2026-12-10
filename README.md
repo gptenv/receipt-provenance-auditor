@@ -6,7 +6,7 @@ The API targets agents and developers reconciling revenue claims against bank ex
 
 ## Status
 
-The free example and health routes are available after deployment. The paid route is planned at `POST /v1/analyze` for **0.04 USDC on Base via x402**. It intentionally returns HTTP 503 until a fresh recipient address is configured. Do not use the old exposed address.
+The free example and health routes are available after deployment. `POST /v1/analyze` costs **0.04 USDC on Base via x402**. The production Worker currently has the recipient secret configured. `POST /mcp` exposes a free preview for up to 100 rows; paid analysis remains REST x402 only. No real payment is required to test either free route.
 
 ## Example
 
@@ -32,7 +32,17 @@ npm run check
 npm run deploy
 ```
 
-Configure `PAY_TO` only after receiving a fresh Base address. Wrangler secrets/config are not included in Git. No real financial records are needed for the example.
+`POST /mcp` uses Streamable HTTP and offers `preview_revenue_provenance` for up to 100 rows and `get_analysis_limits`. The paid REST route accepts up to 5,000 rows at 0.04 USDC via x402. No Stripe Checkout is currently enabled: the SaladFinder Stripe connector requires reauthentication and no API/webhook secrets are configured. Stripe payment methods require at least US$0.50 per transaction, so direct card checkout would need different pricing from x402; no card payment is currently accepted by this Worker.
+
+Configure `PAY_TO` as a Wrangler secret; never commit it. No real financial records are needed for the example.
+
+## Payment methods
+
+Automated access is available only through the 0.04 USDC Base x402 route. EVM transfers to the listed wallet, Bitcoin, Interac e-Transfer, and PayPal are manual support payments; they do not automatically unlock API calls. Manual payments can be reconciled by email.
+
+- EVM wallet: `0x8CDcbCAC0453b1e94aFf0DDB552d409fea6b7F9F`
+- Bitcoin: `bc1q7x4n86m5u8lkekzlqjwqnx2fdjdzm0elgwuud5`
+- Interac e-Transfer or PayPal: `jeremy@jeremycarter.ca`
 
 Support: jeremy@jeremycarter.ca
 

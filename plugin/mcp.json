@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "receipt-provenance-auditor": {
+      "type": "streamable-http",
+      "url": "https://receipt-provenance-auditor.defcronyke.workers.dev/mcp"
+    }
+  }
+}

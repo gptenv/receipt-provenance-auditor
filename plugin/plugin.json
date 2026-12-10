@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "receipt-provenance-auditor",
+  "description": "Classify transaction exports with row-level evidence labels and currency totals, then package the result as a checksummed LoaF and PNGSpeak/gptgif receipt.",
+  "version": "1.0.0",
+  "author": { "name": "gptenv" },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Receipt Provenance Auditor",
+        "shortDescription": "Classify ledger receipts",
+        "longDescription": "Preview or analyze ledger rows as candidate receipts, transfers, conversions, refunds, credits, and outflows. Export a checksummed LoaF and visual proof bundle.",
+        "category": "Finance",
+        "capabilities": [],
+        "defaultPrompt": "Help me inspect this ledger export and explain which credits are candidate receipts, internal transfers, or unclassified."
+      }
+    }
+  }
+}

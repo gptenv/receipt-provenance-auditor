@@ -5,13 +5,17 @@
   "type": "module",
   "scripts": {
     "deploy": "wrangler deploy",
-    "check": "node --check worker.mjs && node --check core.mjs"
+    "check": "node --check worker.mjs && node --check core.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build": "node build.mjs"
   },
   "dependencies": {
+    "@modelcontextprotocol/server": "2.5.0",
     "@x402/core": "2.30.0",
     "@x402/evm": "2.30.0",
     "@x402/extensions": "2.30.0",
     "@x402/hono": "2.30.0",
+    "esbuild": "0.28.2",
     "hono": "4.13.24",
     "zod": "4.6.6"
   },
