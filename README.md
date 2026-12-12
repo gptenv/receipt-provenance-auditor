@@ -6,7 +6,7 @@ The API targets agents and developers reconciling revenue claims against bank ex
 
 ## Status
 
-The free example and health routes are available after deployment. `POST /v1/analyze` costs **0.04 USDC on Base via x402**. The production Worker currently has the recipient secret configured. `POST /mcp` exposes a free preview for up to 100 rows; paid analysis remains REST x402 only. No real payment is required to test either free route.
+The free example and health routes are available after deployment. `POST /mcp` exposes a free preview for up to 100 rows. Paid analysis is intended to cost **0.04 USDC on Base via x402**, but the paid route is currently disabled until a fresh Base USDC recipient is configured. Do not send funds to an old wallet or assume a manual transfer unlocks the API. No payment is required to test the free routes.
 
 ## Example
 
@@ -32,19 +32,13 @@ npm run check
 npm run deploy
 ```
 
-`POST /mcp` uses Streamable HTTP and offers `preview_revenue_provenance` for up to 100 rows and `get_analysis_limits`. The paid REST route accepts up to 5,000 rows at 0.04 USDC via x402. No Stripe Checkout is currently enabled: the SaladFinder Stripe connector requires reauthentication and no API/webhook secrets are configured. Stripe payment methods require at least US$0.50 per transaction, so direct card checkout would need different pricing from x402; no card payment is currently accepted by this Worker.
+`POST /mcp` uses Streamable HTTP and offers `preview_revenue_provenance` for up to 100 rows and `get_analysis_limits`. When enabled, the paid REST route accepts up to 5,000 rows at 0.04 USDC via x402. It is currently disabled pending a fresh Base recipient. No card or manual payment methods are offered.
 
 Configure `PAY_TO` as a Wrangler secret; never commit it. No real financial records are needed for the example.
 
-## Payment methods
+## Payment availability
 
-Automated access is available only through the 0.04 USDC Base x402 route. EVM transfers to the listed wallet, Bitcoin, Interac e-Transfer, and PayPal are manual support payments; they do not automatically unlock API calls. Manual payments can be reconciled by email.
-
-- EVM wallet: `0x8CDcbCAC0453b1e94aFf0DDB552d409fea6b7F9F`
-- Bitcoin: `bc1q7x4n86m5u8lkekzlqjwqnx2fdjdzm0elgwuud5`
-- Interac e-Transfer or PayPal: `jeremy@jeremycarter.ca`
-
-Support: jeremy@jeremycarter.ca
+Paid API calls are disabled until a fresh Base USDC recipient is configured. The service does not currently publish a wallet address or accept manual payment. For service inquiries, contact jeremy@jeremycarter.ca.
 
 ## Support development
 

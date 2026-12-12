@@ -5,7 +5,7 @@ description: Review caller-supplied transaction rows using deterministic, transp
 
 # Receipt Provenance Auditor
 
-Start with `preview_revenue_provenance` for up to 100 rows. For larger ledgers, use the paid REST endpoint only after disclosing its price, 0.04 USDC on Base via x402. Never say the result proves income, payer identity, settlement, withdrawal availability, or tax treatment. It is a heuristic aid for reconciling primary records.
+Start with `preview_revenue_provenance` for up to 100 rows. The paid REST endpoint is intended to cost 0.04 USDC on Base via x402, but it is currently disabled until a fresh Base USDC recipient is configured; check `get_analysis_limits` before offering it. Never direct users to an old payment address or imply manual transfers unlock the API. Never say the result proves income, payer identity, settlement, withdrawal availability, or tax treatment. It is a heuristic aid for reconciling primary records.
 
 Use `get_analysis_limits` when a user asks about available volumes, pricing, and payment options. Manual EVM, BTC, Interac, and PayPal support payments do not unlock API calls. Stripe Checkout is unavailable until account credentials and webhook settings are configured.
 

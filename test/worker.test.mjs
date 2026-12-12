@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import app from '../worker.mjs';
 
-const recipient='0x8CDcbCAC0453b1e94aFf0DDB552d409fea6b7F9F';
+const recipient='0x1111111111111111111111111111111111111111';
 
 test('free sample remains available and public page reports configured price',async()=>{
   const env={PAY_TO:recipient};
@@ -36,12 +36,12 @@ test('paid analysis challenges unsigned callers and fails closed without recipie
   assert.ok(challenge.headers.has('payment-required'));
 });
 
-test('payment page lists manual methods and distinguishes them from automated API access',async()=>{
-  const response=await app.request('/payments',{}, {PAY_TO:recipient});
+test('payment page does not publish a payout address while paid access is disabled',async()=>{
+  const response=await app.request('/payments',{}, {});
   const page=await response.text();
   assert.equal(response.status,200);
-  assert.ok(page.includes(recipient));
-  assert.ok(page.includes('bc1q7x4n86m5u8lkekzlqjwqnx2fdjdzm0elgwuud5'));
+  assert.ok(!page.includes(recipient));
+  assert.ok(!page.includes('bc1q'));
   assert.ok(page.includes('jeremy@jeremycarter.ca'));
-  assert.match(page,/do not unlock API calls automatically/);
+  assert.match(page,/currently disabled/);
 });
